@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAIMAN | Helicopter Showcase</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151b17;color:#edf0e9;font-family:Arial,sans-serif}
+header{background:#242e26;padding:30px 15px;text-align:center;border-bottom:3px solid #87976b}
+h1{font-size:38px;letter-spacing:5px;color:#c5d5a5;margin:0}
+header p{letter-spacing:3px;color:#b9c5b2}
+nav{text-align:center;padding:15px;background:#1c241e}
+nav a{color:#c5d5a5;text-decoration:none;margin:10px;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:20px}
+.intro{text-align:center;padding:25px}
+.intro h2{color:#c5d5a5}
+.filters{text-align:center;margin:15px}
+button{background:#819568;color:#101610;border:0;border-radius:6px;padding:11px 16px;margin:5px;cursor:pointer;font-weight:bold}
+button:hover{background:#b4c797}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#252e27;border:1px solid #4b5947;border-radius:12px;overflow:hidden}
+.photo{height:150px;background:linear-gradient(135deg,#354638,#171d19);display:flex;align-items:center;justify-content:center;color:#c5d5a5;font-size:19px;font-weight:bold;letter-spacing:2px}
+.content{padding:18px}
+.content h3{color:#c5d5a5;margin-top:0}
+.role{color:#aabd91;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.content p{line-height:1.5;color:#d0d7cd}
+.details{border-top:1px solid #4b5947;padding-top:10px;font-size:13px;color:#bdc6b7}
+footer{text-align:center;padding:25px;color:#929d90;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CAIMAN</h1>
+<p>BRM5 HELICOPTER SHOWCASE</p>
+</header>
+
+<nav>
+<a href="index.html">ACCUEIL / CHECK-LIST</a>
+<a href="helicopters.html">HÉLICOPTÈRES</a>
+</nav>
+
+<main>
+<section class="intro">
+<h2>FLOTTE D'HÉLICOPTÈRES BRM5</h2>
+<p>Découvrez les hélicoptères, leurs rôles et leurs caractéristiques dans Blackhawk Rescue Mission 5.</p>
+</section>
+
+<div class="filters">
+<button onclick="filter('all')">Tous</button>
+<button onclick="filter('transport')">Transport</button>
+<button onclick="filter('utility')">Utilitaires</button>
+<button onclick="filter('light')">Légers</button>
+<button onclick="filter('attack')">Assaut</button>
+</div>
+
+<section class="grid" id="fleet">
+
+<article class="card" data-type="utility">
+<div class="photo">UH-60V</div>
+<div class="content">
+<div class="role">Hélicoptère utilitaire</div>
+<h3>UH-60V Black Hawk</h3>
+<p>Un hélicoptère polyvalent conçu pour le transport d'équipage et les missions de soutien.</p>
+<div class="details">Capacité indiquée : 10 à 15 places<br>Vitesse indiquée : 294</div>
+</div></article>
+
+<article class="card" data-type="transport">
+<div class="photo">CH-47D</div>
+<div class="content">
+<div class="role">Transport moyen</div>
+<h3>CH-47D Chinook</h3>
+<p>Un hélicoptère de transport lourd à deux rotors, adapté au déplacement de groupes et de matériel.</p>
+<div class="details">Capacité indiquée : 2 à 27 places<br>Vitesse indiquée : 315</div>
+</div></article>
+
+<article class="card" data-type="transport">
+<div class="photo">CH-53D</div>
+<div class="content">
+<div class="role">Transport lourd</div>
+<h3>CH-53D Sea Stallion</h3>
+<p>Un grand hélicoptère de transport destiné aux missions nécessitant une importante capacité d'emport.</p>
+<div class="details">Capacité indiquée : 2 à 20 places<br>Vitesse indiquée : 315</div>
+</div></article>
+
+<article class="card" data-type="light">
+<div class="photo">HR 530F</div>
+<div class="content">
+<div class="role">Utilitaire léger</div>
+<h3>HR 530F</h3>
+<p>Un appareil léger destiné aux déplacements et aux missions nécessitant un hélicoptère compact.</p>
+<div class="details">Catégorie : léger / utilitaire</div>
+</div></article>
+
+<article class="card" data-type="attack">
+<div class="photo">HR 530F</div>
+<div class="content">
+<div class="role">Assaut léger</div>
+<h3>HR 530F Skirmisher</h3>
+<p>Une variante orientée vers les missions d'assaut dans l'univers du jeu.</p>
+<div class="details">Catégorie : léger / assaut</div>
+</div></article>
+
+<article class="card" data-type="utility">
+<div class="photo">UH-1N</div>
+<div class="content">
+<div class="role">Utilitaire moyen</div>
+<h3>UH-1N</h3>
+<p>Un hélicoptère polyvalent de taille moyenne, ajouté avec l'Opération Typhoon.</p>
+<div class="details">Catégorie : utilitaire moyen</div>
+</div></article>
+
+<article class="card" data-type="utility">
+<div class="photo">MODEL 212</div>
+<div class="content">
+<div class="role">Utilitaire moyen</div>
+<h3>Model 212</h3>
+<p>Un appareil polyvalent de transport et de soutien dans BRM5.</p>
+<div class="details">Catégorie : utilitaire moyen</div>
+</div></article>
+
+<article class="card" data-type="utility">
+<div class="photo">NH90</div>
+<div class="content">
+<div class="role">Hélicoptère utilitaire</div>
+<h3>NH90 TTH</h3>
+<p>Un hélicoptère de transport tactique, adapté au transport de personnel.</p>
+<div class="details">Capacité indiquée : 14 à 20 places<br>Vitesse indiquée : 300</div>
+</div></article>
+
+<article class="card" data-type="transport">
+<div class="photo">MI-8</div>
+<div class="content">
+<div class="role">Transport moyen</div>
+<h3>Mi-8MTV2 Hip</h3>
+<p>Un hélicoptère de transport de taille moyenne, conçu pour déplacer des passagers et du matériel.</p>
+<div class="details">Capacité indiquée : 2 à 16 places<br>Vitesse indiquée : 249</div>
+</div></article>
+
+</section>
+
+<p style="text-align:center;color:#9da99a;margin-top:25px">
+Les caractéristiques peuvent changer selon les mises à jour de BRM5.
+</p>
+</main>
+
+<footer>
+CAIMAN © — BRM5 HELICOPTER OPERATIONS CENTER
+</footer>
+
+<script>
+function filter(type){
+ document.querySelectorAll('.card').forEach(card=>{
+  card.classList.toggle('hidden',
+   type!=='all' && card.dataset.type!==type
+  );
+ });
+}
+</script>
+</body>
+</html>
