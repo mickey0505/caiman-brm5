@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALAT | Centre de commandement</title>
+<style>
+:root {
+  --bg: #101710;
+  --panel: #19231b;
+  --panel2: #202d23;
+  --green: #9caf88;
+  --accent: #c3d5a5;
+  --text: #edf1e8;
+  --muted: #a5b09f;
+  --border: #354438;
+  --red: #d47770;
+  --yellow: #d6bd75;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #18251b;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.brand { font-size: 21px; font-weight: bold; letter-spacing: 2px; }
+.brand span { color: var(--accent); }
+header small { color: var(--muted); }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 5%;
+  background: #141e16;
+  border-bottom: 1px solid var(--border);
+}
+button, input, select, textarea {
+  font: inherit;
+}
+nav button, .btn {
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+nav button:hover, .btn:hover {
+  border-color: var(--accent);
+}
+nav button.active {
+  background: #40563e;
+  border-color: var(--accent);
+}
+main { max-width: 1200px; margin: auto; padding: 28px 5%; }
+.page { display: none; }
+.page.active { display: block; }
+h1 { font-size: 27px; margin-top: 0; }
+h2 { font-size: 19px; color: var(--accent); }
+.muted { color: var(--muted); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+}
+.stat { font-size: 30px; font-weight: bold; margin-top: 8px; }
+.stat-label { color: var(--muted); font-size: 13px; }
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+input, select, textarea {
+  background: #111a13;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 11px;
+  width: 100%;
+}
+textarea { min-height: 100px; resize: vertical; }
+.field { margin: 12px 0; }
+.field label { display: block; margin-bottom: 6px; color: var(--muted); }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: left;
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--border);
+}
+th { color: var(--accent); font-size: 13px; }
+.table-wrap { overflow-x: auto; }
+.tag {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #344333;
+  color: #d9e8ca;
+  font-size: 12px;
+}
+.tag.red { background: #4a2927; color: #f0b3ac; }
+.tag.yellow { background: #4b4027; color: #efdda5; }
+.danger { background: #492b29; border-color: #74413c; }
+.success { background: #344b34; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.actions button { padding: 6px 9px; font-size: 12px; }
+.notice {
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  padding: 13px;
+  color: var(--muted);
+  margin: 15px 0;
+}
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  padding: 22px;
+  font-size: 12px;
+}
+@media(max-width:600px) {
+  header { align-items: flex-start; }
+  main { padding-top: 20px; }
+  h1 { font-size: 23px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">✦ ALAT <span>BRM5</span></div>
+    <small>Centre de commandement — Armée française</small>
+  </div>
+  <div><small>ESPACE DE GESTION • VERSION 1.0</small></div>
+</header>
+
+<nav id="navigation">
+  <button class="active" data-page="dashboard">Accueil</button>
+  <button data-page="missions">Missions</button>
+  <button data-page="personnel">Personnel</button>
+  <button data-page="aeronefs">Aéronefs</button>
+  <button data-page="rapports">Rapports</button>
+  <button data-page="recrutement">Recrutement</button>
+  <button data-page="admin">Administration</button>
+</nav>
+
+<main>
+<section class="page active" id="dashboard">
+  <h1>Tableau de bord</h1>
+  <p class="muted">Bienvenue au centre de commandement de l'ALAT.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="stat-label">Personnel enregistré</div>
+      <div class="stat" id="statPersonnel">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Missions enregistrées</div>
+      <div class="stat" id="statMissions">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Aéronefs enregistrés</div>
+      <div class="stat" id="statAeronefs">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Missions en cours</div>
+      <div class="stat" id="statEnCours">0</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Message du commandement</h2>
+    <p>Bienvenue sur le portail de gestion de l'unité ALAT BRM5.</p>
+    <p class="muted">Consultez les missions, gérez le personnel et suivez les aéronefs depuis les différents onglets.</p>
+  </div>
+  <div class="notice">
+    Site communautaire destiné au jeu Roblox BRM5. Il ne représente pas un site officiel de l'armée française.
+  </div>
+</section>
+</main>
+<footer>ALAT BRM5 • Portail communautaire non officiel • Roblox</footer>
+</body>
+</html>
